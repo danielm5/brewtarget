@@ -32,10 +32,15 @@ namespace BeerXML {
    // Export to BeerXML =======================================================
 
    /**
-    * \brief Creates a blank BeerXML document in the supplied file (which the caller should have opened for writing
-    *        already).  This can then be supplied to subsequent calls to add BeerXML for Recipes, Hops, etc.
+    * \brief Writes the XML header to the supplied file.
+    * \param[in] outFile The file to write the header to. It must be open for writing.
+    *
+    * An export operation should call this function on a blank file to add the
+    * expected BeerXML header to it. This must be done prior to exporting any
+    * data to the file. After writing the header, the file can then be supplied
+    * to subsequent calls to add BeerXML for Recipes, Hops, etc.
     */
-   void createXmlFile(QFile & outFile);
+   void writeXmlHeader(QFile & outFile);
 
    /**
     * \brief Write a list of objects to the supplied file

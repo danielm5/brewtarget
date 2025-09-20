@@ -1227,7 +1227,7 @@ namespace {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-void BeerXML::createXmlFile(QFile & outFile) {
+void BeerXML::writeXmlHeader(QFile & outFile) {
    QTextStream out(&outFile);
    // BeerXML specifies the ISO-8859-1 (Latin 1) encoding
    out.setEncoding(QStringConverter::Latin1);

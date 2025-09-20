@@ -371,7 +371,7 @@ bool ImportExport::exportToFile(QList<Recipe      const *> const * recipes,
    } */ else if (filename.endsWith(".xml", Qt::CaseInsensitive)) {
       // The slightly non-standard-XML format of BeerXML means the common bit (which gets written by createXmlFile) is
       // just at the start and there is no "closing" bit to write after we write all the data.
-      BeerXML::createXmlFile(outFile);
+      BeerXML::writeXmlHeader(outFile);
 
       //
       // Not that it matters, but the order things are listed in the BeerXML 1.0 spec is:
