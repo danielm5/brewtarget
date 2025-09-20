@@ -24,7 +24,6 @@
 
 #include <xalanc/DOMSupport/DOMSupport.hpp>
 #include <xalanc/XalanDOM/XalanNode.hpp>
-#include <xalanc/XPath/NodeRefList.hpp>
 
 #include "serialization/xml/XmlRecordDefinition.h"
 #include "serialization/SerializationRecord.h"

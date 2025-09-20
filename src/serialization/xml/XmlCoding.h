@@ -24,9 +24,6 @@
 #include <QTextStream>
 #include <QVariant>
 
-#include <xalanc/DOMSupport/DOMSupport.hpp>
-#include <xalanc/XalanDOM/XalanNode.hpp>
-
 #include "serialization/xml/BtDomErrorHandler.h"
 #include "serialization/xml/XmlRecord.h"
 #include "serialization/xml/XmlNamedEntityRecord.h"
