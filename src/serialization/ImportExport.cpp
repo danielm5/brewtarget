@@ -276,7 +276,7 @@ bool ImportExport::importFromFiles(std::optional<QStringList> inputFiles) {
       /*if (filename.endsWith("json", Qt::CaseInsensitive)) {
          succeeded = BeerJson::import(filename, userMessageAsStream);
       } else*/ if (filename.endsWith("xml", Qt::CaseInsensitive)) {
-         succeeded = BeerXML::getInstance().importFromXML(filename, userMessageAsStream);
+         succeeded = BeerXML::importFromXML(filename, userMessageAsStream);
       } else {
          qInfo() << Q_FUNC_INFO << "Don't understand file extension on" << filename << "so ignoring!";
          userMessageAsStream <<
@@ -369,10 +369,9 @@ bool ImportExport::exportToFile(QList<Recipe      const *> const * recipes,
       exporter.close();
       succeeded = true;
    } */ else if (filename.endsWith(".xml", Qt::CaseInsensitive)) {
-      BeerXML & bxml = BeerXML::getInstance();
       // The slightly non-standard-XML format of BeerXML means the common bit (which gets written by createXmlFile) is
       // just at the start and there is no "closing" bit to write after we write all the data.
-      bxml.createXmlFile(outFile);
+      BeerXML::createXmlFile(outFile);
 
       //
       // Not that it matters, but the order things are listed in the BeerXML 1.0 spec is:
@@ -387,14 +386,14 @@ bool ImportExport::exportToFile(QList<Recipe      const *> const * recipes,
       //    RECIPES
       //    EQUIPMENTS
       //
-      if (hops         && hops        ->size() > 0) { bxml.toXml(*hops,         outFile); }
-      if (fermentables && fermentables->size() > 0) { bxml.toXml(*fermentables, outFile); }
-      if (yeasts       && yeasts      ->size() > 0) { bxml.toXml(*yeasts,       outFile); }
-      if (miscs        && miscs       ->size() > 0) { bxml.toXml(*miscs,        outFile); }
-      if (waters       && waters      ->size() > 0) { bxml.toXml(*waters,       outFile); }
-      if (styles       && styles      ->size() > 0) { bxml.toXml(*styles,       outFile); }
-      if (recipes      && recipes     ->size() > 0) { bxml.toXml(*recipes,      outFile); }
-      if (equipments   && equipments  ->size() > 0) { bxml.toXml(*equipments,   outFile); }
+      if (hops         && hops        ->size() > 0) { BeerXML::toXml(*hops,         outFile); }
+      if (fermentables && fermentables->size() > 0) { BeerXML::toXml(*fermentables, outFile); }
+      if (yeasts       && yeasts      ->size() > 0) { BeerXML::toXml(*yeasts,       outFile); }
+      if (miscs        && miscs       ->size() > 0) { BeerXML::toXml(*miscs,        outFile); }
+      if (waters       && waters      ->size() > 0) { BeerXML::toXml(*waters,       outFile); }
+      if (styles       && styles      ->size() > 0) { BeerXML::toXml(*styles,       outFile); }
+      if (recipes      && recipes     ->size() > 0) { BeerXML::toXml(*recipes,      outFile); }
+      if (equipments   && equipments  ->size() > 0) { BeerXML::toXml(*equipments,   outFile); }
 
       succeeded = true;
    } else {

@@ -23,21 +23,11 @@
 #include <QTextStream>
 
 /*!
- * \class BeerXML
+ * \namespace BeerXML
  *
- * \brief Singleton that handles all translations to and from BeerXML
- *
- * TODO: This should probably become a namespace...
+ * \brief Functions for importing to and exporting from BeerXML format.
  */
-class BeerXML {
-public:
-
-   /**
-    * \brief Get the singleton instance
-    */
-   static BeerXML & getInstance();
-
-   virtual ~BeerXML();
+namespace BeerXML {
 
    // Export to BeerXML =======================================================
 
@@ -45,12 +35,12 @@ public:
     * \brief Creates a blank BeerXML document in the supplied file (which the caller should have opened for writing
     *        already).  This can then be supplied to subsequent calls to add BeerXML for Recipes, Hops, etc.
     */
-   void createXmlFile(QFile & outFile) const;
+   void createXmlFile(QFile & outFile);
 
    /**
     * \brief Write a list of objects to the supplied file
     */
-   template<class NE> void toXml(QList<NE const *> const & nes, QFile & outFile) const;
+   template<class NE> void toXml(QList<NE const *> const & nes, QFile & outFile);
 
    /*! Import ingredients, recipes, etc from BeerXML documents.
     * \param filename
@@ -59,22 +49,6 @@ public:
     * \return true if succeeded, false otherwise
     */
    bool importFromXML(QString const & filename, QTextStream & userMessage);
-
-private:
-
-   /**
-    * Private constructor as singleton
-    */
-   BeerXML();
-
-   //! No copy constructor, as never want anyone, not even our friends, to make copies of a singleton
-   BeerXML(BeerXML const&) = delete;
-   //! No assignment operator , as never want anyone, not even our friends, to make copies of a singleton.
-   BeerXML& operator=(BeerXML const&) = delete;
-   //! No move constructor
-   BeerXML(BeerXML &&) = delete;
-   //! No move assignment
-   BeerXML & operator=(BeerXML &&) = delete;
-};
+}
 
 #endif

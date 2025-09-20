@@ -1227,30 +1227,7 @@ namespace {
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-
-BeerXML & BeerXML::getInstance() {
-   //
-   // As of C++11, simple "Meyers singleton" is now thread-safe -- see
-   // https://www.modernescpp.com/index.php/thread-safe-initialization-of-a-singleton#h3-guarantees-of-the-c-runtime
-   //
-   static BeerXML singleton;
-
-   return singleton;
-}
-
-
-BeerXML::BeerXML() {
-   return;
-}
-
-
-// See https://herbsutter.com/gotw/_100/ for why we need to explicitly define the destructor here (and not in the
-// header file)
-BeerXML::~BeerXML() = default;
-
-///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-
-void BeerXML::createXmlFile(QFile & outFile) const {
+void BeerXML::createXmlFile(QFile & outFile) {
    QTextStream out(&outFile);
    // BeerXML specifies the ISO-8859-1 (Latin 1) encoding
    out.setEncoding(QStringConverter::Latin1);
@@ -1263,7 +1240,7 @@ void BeerXML::createXmlFile(QFile & outFile) const {
    return;
 }
 
-template<class NE> void BeerXML::toXml(QList<NE const *> const & nes, QFile & outFile) const {
+template<class NE> void BeerXML::toXml(QList<NE const *> const & nes, QFile & outFile) {
    // We don't want to output empty container records
    if (nes.empty()) {
       return;
@@ -1292,18 +1269,18 @@ template<class NE> void BeerXML::toXml(QList<NE const *> const & nes, QFile & ou
 // (This is all just a trick to allow the template definition to be here in the .cpp file and not in the header, which
 // means, amongst other things, that we can reference the pimpl.)
 //
-template void BeerXML::toXml(QList<Hop         const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Fermentable const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Yeast       const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Misc        const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Water       const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Style       const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<MashStep    const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Mash        const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Equipment   const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Instruction const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<BrewNote    const *> const & nes, QFile & outFile) const;
-template void BeerXML::toXml(QList<Recipe      const *> const & nes, QFile & outFile) const;
+template void BeerXML::toXml(QList<Hop         const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Fermentable const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Yeast       const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Misc        const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Water       const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Style       const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<MashStep    const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Mash        const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Equipment   const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Instruction const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<BrewNote    const *> const & nes, QFile & outFile);
+template void BeerXML::toXml(QList<Recipe      const *> const & nes, QFile & outFile);
 
 // fromXml ====================================================================
 bool BeerXML::importFromXML(QString const & filename, QTextStream & userMessage) {

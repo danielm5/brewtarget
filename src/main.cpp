@@ -52,7 +52,7 @@ namespace {
 
       QString errorMessage;
       QTextStream errorMessageAsStream{&errorMessage};
-      if (!BeerXML::getInstance().importFromXML(filename, errorMessageAsStream)) {
+      if (!BeerXML::importFromXML(filename, errorMessageAsStream)) {
          qCritical() << "Unable to import" << filename << "Error: " << errorMessage;
          exit(1);
       }
