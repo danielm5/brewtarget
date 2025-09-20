@@ -18,17 +18,12 @@
 #pragma once
 
 #include <memory> // For smart pointers
-#include <QHash>
-#include <QObject>
 #include <QString>
 #include <QTextStream>
-#include <QVariant>
+#include <QByteArray>
 
 #include "serialization/xml/BtDomErrorHandler.h"
 #include "serialization/xml/XmlRecord.h"
-#include "serialization/xml/XmlNamedEntityRecord.h"
-#include "serialization/xml/XmlMashRecord.h"
-#include "serialization/xml/XmlRecipeRecord.h"
 
 /**
  * \brief An instance of this class holds information about a particular XML encoding (eg BeerXML 1.0) including the
@@ -133,11 +128,6 @@ public:
     * \brief Destructor
     */
    ~XmlCoding();
-
-   /**
-    * \brief Get the root definition element, ie what we use to start processing a document
-    */
-   XmlRecordDefinition const & getRoot() const;
 
    /**
     * \brief Validate XML file against schema, load its contents into objects, and store then in the DB

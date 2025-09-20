@@ -570,11 +570,6 @@ XmlCoding::XmlCoding(QString const name,
 // See https://herbsutter.com/gotw/_100/ for why we need to explicitly define the destructor here (and not in the header file)
 XmlCoding::~XmlCoding() = default;
 
-XmlRecordDefinition const & XmlCoding::getRoot() const {
-   // The root element is the one with no corresponding named entity
-   return this->pimpl->m_rootRecordDefinition;
-}
-
 bool XmlCoding::validateLoadAndStoreInDb(QByteArray const & documentData,
                                          QString const & fileName,
                                          BtDomErrorHandler & domErrorHandler,
