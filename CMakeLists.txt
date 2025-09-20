@@ -777,6 +777,18 @@ include_directories(${XalanC_INCLUDE_DIRS})
 message("Xalan-C++ include directories: ${XalanC_INCLUDE_DIRS}")
 message("Xalan-C++ libraries: ${XalanC_LIBRARIES}")
 
+#==================================================== Find libxml2+libxslt =============================================
+
+find_package(LibXml2 REQUIRED)
+include_directories(${LIBXML2_INCLUDE_DIRS})
+message(STATUS "libxml2 include directories: ${LIBXML2_INCLUDE_DIRS}")
+message(STATUS "libxml2 libraries: ${LIBXML2_LIBRARIES}")
+
+find_package(LibXslt REQUIRED)
+include_directories(${LIBXSLT_INCLUDE_DIRS})
+message(STATUS "libxslt include directories: ${LIBXSLT_INCLUDE_DIRS}")
+message(STATUS "libxslt libraries: ${LIBXSLT_LIBRARIES}")
+
 #===================================================== Find OpenSSL ====================================================
 # This is needed for us to use https with Boost.Asio
 find_package(OpenSSL REQUIRED)
@@ -1157,6 +1169,8 @@ set(appAndTestCommonLibraries
    ${XalanC_LIBRARIES}
    ${XercesC_LIBRARIES}
    ${OPENSSL_LIBRARIES}
+   ${LIBXML2_LIBRARIES}
+   ${LIBXSLT_LIBRARIES}
 )
 if(APPLE)
    # Static linking Xerces and Xalan on MacOS means we have to explicitly say what libraries and frameworks they in turn
