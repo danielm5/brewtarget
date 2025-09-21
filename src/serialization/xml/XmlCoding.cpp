@@ -42,6 +42,7 @@
 #include <xalanc/XPath/XPathEvaluator.hpp>
 
 #include "utils/ImportRecordCount.h"
+#include "serialization/xml/impl/XercesXml.h"
 
 //
 //                              ***************************************************
@@ -359,6 +360,23 @@ public:
                                  QString const & fileName,
                                  BtDomErrorHandler & domErrorHandler,
                                  QTextStream & userMessage) {
+      // Parse and valildate with Xerces and Xalan implementation
+      XercesXml xercesXml{m_schemaResource};
+      auto documentPtr = xercesXml.parseDocument(documentData, fileName, domErrorHandler, userMessage);
+
+      // If document is null, either there was a fatal error during parsing/validation, or there were validation errors
+      // that we could not ignore.  In either case, we should not try to read in the data.
+      if (!documentPtr) {
+         return false;
+      }
+
+      // If we reach this point, the document is valid and we can proceed to load it into the database.
+      return xercesXml.loadValidated(documentPtr.get(), m_self, m_rootRecordDefinition, userMessage);
+   }
+   bool validateLoadAndStoreInDb2(QByteArray const & documentData,
+                                 QString const & fileName,
+                                 BtDomErrorHandler & domErrorHandler,
+                                 QTextStream & userMessage) {
       if (!m_initialised) {
          this->loadSchema(m_schemaResource);
          m_initialised = true;
@@ -524,6 +542,10 @@ public:
       return stats.writeToUserMessage(userMessage);
    }
 
+   /**
+    * \brief Extract the settings of the supplied DOMConfiguration into a string that we can log for debugging purposes.
+    *        Typically you get back a lot of parameters (50) so they are broken out onto separate lines.
+    */
    QString getParameterSettings(xercesc::DOMConfiguration & domConfiguration) {
       QString settings;
       QTextStream settingsAsStream(&settings);

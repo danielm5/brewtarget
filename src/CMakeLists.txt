@@ -225,6 +225,7 @@ set(filesToCompile_cpp
     ${repoDir}/src/serialization/xml/XmlRecipeRecord.cpp
     ${repoDir}/src/serialization/xml/XmlRecord.cpp
     ${repoDir}/src/serialization/xml/XmlRecordDefinition.cpp
+    ${repoDir}/src/serialization/xml/impl/XercesXml.cpp
     ${repoDir}/src/trees/NamedEntityTreeModel.cpp
     ${repoDir}/src/trees/NamedEntityTreeSortFilterProxyModel.cpp
     ${repoDir}/src/trees/NamedEntityTreeView.cpp
