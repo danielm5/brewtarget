@@ -497,22 +497,6 @@ public:
          return false;
       }
 
-      return this->loadNormaliseAndStoreInDb(domSupport, rootNode, userMessage);
-   }
-
-
-   /**
-    * \brief
-    * \param domSupport
-    * \param rootNode root node of document
-    * \param userMessage Any message that we want the top-level caller to display to the user (either about an error
-    *                    or, in the event of success, summarising what was read in) should be appended to this.
-    * \return
-    */
-   bool loadNormaliseAndStoreInDb(xalanc::DOMSupport & domSupport,
-                                  xalanc::XalanNode * rootNode,
-                                  QTextStream & userMessage) const {
-
       XQString rootNodeName{rootNode->getNodeName()};
       qDebug() << Q_FUNC_INFO << "Processing root node: " << rootNodeName;
 
