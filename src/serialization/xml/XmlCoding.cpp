@@ -41,7 +41,6 @@
 #include <xalanc/XercesParserLiaison/XercesDOMSupport.hpp>
 #include <xalanc/XPath/XPathEvaluator.hpp>
 
-#include "serialization/xml/BtDomDocumentOwner.h"
 #include "serialization/xml/XercesHelpers.h"
 #include "utils/ImportRecordCount.h"
 
@@ -393,11 +392,18 @@ public:
 
          xercesc::Wrapper4InputSource documentAsDOMLSInput{&documentAsInputSource, false};
 
-
-         // The BtDomDocumentOwner object will, in its destructor, handle telling Xerces to release resources related
-         // to the document
-         // std::shared_ptr<BtDomDocumentOwner> domDocumentOwner{new BtDomDocumentOwner{this->m_parser->parse(&documentAsDOMLSInput)}}
-         BtDomDocumentOwner domDocumentOwner{this->m_parser->parse(&documentAsDOMLSInput)};
+         // The DOMDocument object returned by parse() is owned by the caller (us) because we have set the
+         // parameter `fgXercesUserAdoptsDOMDocument` to true. We must therefore call its release() method when
+         // we're finished with it to avoid a memory leak. We use a custom deleter in a unique_ptr to ensure
+         // this happens even if we exit the function via an exception.
+         std::unique_ptr<xercesc::DOMDocument, void(*)(xercesc::DOMDocument *)> domDocumentPtr{
+            this->m_parser->parse(&documentAsDOMLSInput),
+            [](xercesc::DOMDocument * p) {
+               if (p) {
+                  p->release();
+               }
+            }
+         };
 
          bool parsedOk = !domErrorHandler.failed();
          qDebug() << Q_FUNC_INFO << "Parse of input file " << fileName << (parsedOk ? "succeeded" : "FAILED");
@@ -407,10 +413,10 @@ public:
             return false;
          }
 
-         if (nullptr == domDocumentOwner.getDomDocument()) {
+         if (nullptr == domDocumentPtr) {
             //
             // This really should never happen.  Xerces is only supposed to return null from parse() if it in
-            // asynchronous mode (which it shouln't be).
+            // asynchronous mode (which it shouldn't be).
             //
             qCritical() << Q_FUNC_INFO << "Got null pointer back from document parse!";
             userMessage << tr("Internal Error! (Document parse returned null pointer.)");
@@ -418,7 +424,7 @@ public:
          }
 
          // If we got this far, the validation has succeeded, and we can now proceed to loading
-         return this->loadValidated(domDocumentOwner.getDomDocument(), userMessage);
+         return this->loadValidated(domDocumentPtr.get(), userMessage);
 
       } catch(const std::exception& se) {
          qCritical() << Q_FUNC_INFO << "Caught std::exception: " << se.what();
