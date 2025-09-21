@@ -41,7 +41,6 @@
 #include <xalanc/XercesParserLiaison/XercesDOMSupport.hpp>
 #include <xalanc/XPath/XPathEvaluator.hpp>
 
-#include "serialization/xml/XercesHelpers.h"
 #include "utils/ImportRecordCount.h"
 
 //
@@ -282,7 +281,7 @@ public:
       // ".noquote()" here.
       qDebug().noquote() <<
          Q_FUNC_INFO << "Settings for reading schema file " << schemaFile.fileName() << ": " <<
-         XercesHelpers::getParameterSettings(*config);
+         getParameterSettings(*config);
 
       // The third parameter is just a name for the object.  It's not used by Xerces, but does show up in error
       // messages (as the URI of the error location), so we use the file name as something vaguely helpful to show
@@ -380,7 +379,7 @@ public:
          // Don't want qDebug to escape newlines, as there will be lots in the list of parameter settings, hence
          // ".noquote()" here.
          qDebug().noquote() <<
-            Q_FUNC_INFO << "Settings for reading input " << fileName << ": " << XercesHelpers::getParameterSettings(*config);
+            Q_FUNC_INFO << "Settings for reading input " << fileName << ": " << getParameterSettings(*config);
 
          QByteArray fileNameAsCString = fileName.toLocal8Bit();
 
@@ -523,6 +522,50 @@ public:
       // Summarise what we read in into the message displayed on-screen to the user, and return false if no content,
       // true otherwise
       return stats.writeToUserMessage(userMessage);
+   }
+
+   QString getParameterSettings(xercesc::DOMConfiguration & domConfiguration) {
+      QString settings;
+      QTextStream settingsAsStream(&settings);
+      xercesc::DOMStringList const * parameterNames = domConfiguration.getParameterNames();
+      if (parameterNames) {
+         int const numberOfParameters = parameterNames->getLength();
+         settingsAsStream << numberOfParameters << " parameters:\n";
+         for (int ii = 0; ii < numberOfParameters; ++ii) {
+            if (ii != 0) {
+               settingsAsStream << ";\n";
+            }
+            XMLCh const * currentParameter = parameterNames->item(ii);
+            if (currentParameter) {
+               settingsAsStream << "   #" << ii << ": " << XQString(currentParameter) << " = ";
+               try {
+                  void const * parameterValue = domConfiguration.getParameter(currentParameter);
+                  // Depending on the parameter, its value is either a boolean (0 or 1) or a real pointer to something
+                  if (0 == parameterValue) {
+                     // We can't infer just from the value whether this is a pointer or a boolean
+                     settingsAsStream << "unset (false)";
+                  } else if (reinterpret_cast<void const *>(1) == parameterValue) {
+                     // Must be a boolean
+                     settingsAsStream << "set (true)";
+                  } else {
+                     // It's a pointer to something, but it's beyond the scope of this function to know what
+                     settingsAsStream << "set (to " << parameterValue << ")";
+                  }
+               } catch (const xercesc::DOMException & de) {
+                  // Yes, you really can generate an exception just by trying to read a config parameter. Sigh.
+                  settingsAsStream << "Unreadable! (xerces::DOMException #" << de.code << ": " << XQString(de.getMessage()) << ")";
+               }
+
+            } else {
+               settingsAsStream << "(Parameter " << ii << " not set!)";
+            }
+         }
+      } else {
+         settingsAsStream << "None!";
+      }
+
+      settingsAsStream.flush();
+      return settings;
    }
 
    // =========================================== Member variables for impl ============================================

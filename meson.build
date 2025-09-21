@@ -789,7 +789,6 @@ commonSourceFiles = files([
    'src/serialization/json/JsonXPath.cpp',
    'src/serialization/xml/BeerXml.cpp',
    'src/serialization/xml/BtDomErrorHandler.cpp',
-   'src/serialization/xml/XercesHelpers.cpp',
    'src/serialization/xml/XmlCoding.cpp',
    'src/serialization/xml/XmlMashRecord.cpp',
    'src/serialization/xml/XmlRecipeRecord.cpp',
