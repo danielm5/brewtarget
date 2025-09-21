@@ -49,7 +49,6 @@
 #include "model/Style.h"
 #include "model/Water.h"
 #include "model/Yeast.h"
-#include "serialization/xml/MibEnum.h"
 #include "serialization/xml/XmlCoding.h"
 #include "serialization/xml/XmlMashRecord.h"
 #include "serialization/xml/XmlRecipeRecord.h"
