@@ -36,7 +36,7 @@ namespace {
 }
 
 XmlRecordDefinition::FieldDefinition::FieldDefinition(FieldType    type,
-                                                      XQString     xPath,
+                                                      QString const & xPath,
                                                       PropertyPath propertyPath,
                                                       ValueDecoder valueDecoder) :
    type{type},

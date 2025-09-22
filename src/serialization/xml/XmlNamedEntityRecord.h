@@ -31,7 +31,6 @@
 #include "utils/TypeLookup.h"
 #include "serialization/NamedEntityRecordBase.h"
 #include "serialization/xml/XmlRecord.h"
-#include "serialization/xml/XQString.h"
 
 
 /**

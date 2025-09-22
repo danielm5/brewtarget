@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * serialization/xml/XmlCoding.h is part of Brewtarget, and is copyright the following authors 2020-2022:
+ * serialization/xml/impl/XercesXml.h is part of Brewtarget, and is copyright the following authors 2020-2022:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -25,20 +25,15 @@
 
 #include <xercesc/dom/DOMLSParser.hpp>
 #include <xercesc/dom/DOMDocument.hpp>
+#include <xercesc/dom/DOMConfiguration.hpp>
+#include <xalanc/DOMSupport/DOMSupport.hpp>
+#include <xalanc/XalanDOM/XalanNode.hpp>
 
 #include "serialization/xml/XmlCoding.h"
 #include "serialization/xml/XmlRecord.h"
 #include "serialization/xml/XmlRecordDefinition.h"
 #include "serialization/xml/BtDomErrorHandler.h"
 
-// Forward declarations
-namespace XERCES_CPP_NAMESPACE {
-  class DOMConfiguration;
-}
-namespace XALAN_CPP_NAMESPACE {
-  class DOMSupport;
-  class XalanNode;
-}
 
 class XercesXml {
   std::unique_ptr<xercesc::DOMLSParser> m_parser;

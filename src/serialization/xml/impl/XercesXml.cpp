@@ -1,5 +1,5 @@
 /*╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
- * serialization/xml/XmlCoding.cpp is part of Brewtarget, and is copyright the following authors 2020-2022:
+ * serialization/xml/impl/XercesXml.cpp is part of Brewtarget, and is copyright the following authors 2020-2022:
  *   • Matt Young <mfsy@yahoo.com>
  *
  * Brewtarget is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License
@@ -33,8 +33,9 @@
 #include <xalanc/XPath/XPathEvaluator.hpp>
 #include <xalanc/XPath/NodeRefList.hpp>
 
-#include "serialization/xml/XQString.h"
+#include "serialization/xml/impl/XQString.h"
 #include "serialization/xml/XmlRecord.h"
+
 
 //
 // Variables and constant definitions that we need only in this file
@@ -57,6 +58,11 @@ namespace {
     "NOTATION_NODE",                // = 12
     "UNRECOGNISED!"
   };
+
+  xalanc::XalanDOMChar const * getXalanString(QString const & str)
+  {
+    return reinterpret_cast<xalanc::XalanDOMChar const *>(str.data());
+  }
 }
 
 XercesXml::XercesXml(QString const & schemaResource) : m_parser{} {
@@ -491,7 +497,7 @@ bool XercesXml::loadXmlRecordInDb(XmlRecord & xmlRecord,
          xPathEvaluator.selectNodeList(tempNodesForCurrentXPath,
                                        domSupport,
                                        rootNodeOfRecord,
-                                       fieldDefinition.xPath.getXalanString());
+                                       getXalanString(fieldDefinition.xPath));
          for (xalanc::NodeRefList::size_type ii = 0; ii < tempNodesForCurrentXPath.getLength(); ++ii) {
             nodesForCurrentXPath.push_back(tempNodesForCurrentXPath.item(ii));
          }

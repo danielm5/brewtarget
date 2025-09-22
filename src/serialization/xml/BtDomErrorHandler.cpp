@@ -22,7 +22,7 @@
 #include <xercesc/dom/DOMLocator.hpp>
 #include <xercesc/dom/DOMError.hpp>
 
-#include "serialization/xml/XQString.h"
+#include "serialization/xml/impl/XQString.h"
 
 // This private implementation class holds all private non-virtual members of BtDomErrorHandler
 class BtDomErrorHandler::impl {

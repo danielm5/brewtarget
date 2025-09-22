@@ -21,8 +21,9 @@
 #include <utility> // For std::in_place_type_t
 #include <variant>
 
+#include <QString>
+
 #include "measurement/Unit.h"
-#include "serialization/xml/XQString.h"
 #include "serialization/SerializationRecordDefinition.h"
 #include "utils/EnumStringMapping.h"
 #include "utils/PropertyPath.h"
@@ -71,7 +72,7 @@ public:
     */
    struct FieldDefinition {
       FieldType    type;
-      XQString     xPath;
+      QString     xPath;
       PropertyPath propertyPath; // If fieldType == ListOfRecords, then this is used only on export
                                  // If fieldType == RequiredConstant, then this is actually the constant value
       using ValueDecoder =
@@ -86,7 +87,7 @@ public:
        * Defining a constructor allows us to control the default value of valueDecoder
        */
       FieldDefinition(FieldType    type,
-                      XQString     xPath,
+                      QString const & xPath,
                       PropertyPath propertyPath,
                       ValueDecoder valueDecoder = ValueDecoder{});
    };
