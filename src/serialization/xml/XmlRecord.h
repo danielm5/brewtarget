@@ -22,9 +22,6 @@
 #include <QTextStream>
 #include <QVector>
 
-#include <xalanc/DOMSupport/DOMSupport.hpp>
-#include <xalanc/XalanDOM/XalanNode.hpp>
-
 #include "serialization/xml/XmlRecordDefinition.h"
 #include "serialization/SerializationRecord.h"
 #include "utils/ImportRecordCount.h"
@@ -64,21 +61,40 @@ public:
    // Need a virtual destructor as we have virtual member functions
    virtual ~XmlRecord();
 
+   // We expose in the public interface things we need to construct the record
+   // from XML. These things were protected in the base class SerializationRecord.
+   // Thus, this isn't great design at this time. I will think how to improve this later.
+   // The main purpose of removing the load code from this class is to make it
+   // independent of the XML library we use, and to keep all XML-specific code in
+   // the encapsulated in a single place.
+
    virtual SerializationRecordDefinition const & recordDefinition() const override;
 
-   /**
-    * \brief From the supplied record (ie node) in an XML document, load into memory the data it contains, including
-    *        any other records nested inside it.
-    *
-    * \param domSupport
-    * \param rootNodeOfRecord
-    * \param userMessage Where to append any error messages that we want the user to see on the screen
-    *
-    * \return \b true if load succeeded, \b false if there was an error
-    */
-   bool load(xalanc::DOMSupport & domSupport,
-             xalanc::XalanNode * rootNodeOfRecord,
-             QTextStream & userMessage);
+   NamedParameterBundle const & namedParameterBundle() const {
+      return m_namedParameterBundle;
+   }
+
+   NamedParameterBundle & namedParameterBundle() {
+      return m_namedParameterBundle;
+   }
+
+   void constructNamedEntity() override {
+      return SerializationRecord::constructNamedEntity();
+   }
+
+   using ChildRecordSet = typename SerializationRecord::ChildRecordSet;
+
+   std::vector<ChildRecordSet> const & childRecordSets() const {
+      return m_childRecordSets;
+   }
+
+   std::vector<ChildRecordSet> & childRecordSets() {
+      return m_childRecordSets;
+   }
+
+   XmlCoding const & coding() const {
+      return m_coding;
+   }
 
    /**
     * \brief Export to XML
@@ -95,18 +111,6 @@ public:
               bool const includeRecordNameTags,
               int indentLevel = 1,
               char const * const indentString = "  ") const;
-
-private:
-   /**
-    * \brief Load in child records.  It is for derived classes to determine whether and when they have child records to
-    *        process (eg Hop records inside a Recipe).  But the algorithm for processing is generic, so we implement it
-    *        in this base class.
-    */
-   bool loadChildRecords(xalanc::DOMSupport & domSupport,
-                         XmlRecordDefinition::FieldDefinition const & parentFieldDefinition,
-                         XmlRecordDefinition const & childRecordDefinition,
-                         std::vector<xalanc::XalanNode *> & nodesForCurrentXPath,
-                         QTextStream & userMessage);
 
 protected:
    /**

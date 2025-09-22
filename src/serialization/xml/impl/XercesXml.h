@@ -27,19 +27,29 @@
 #include <xercesc/dom/DOMDocument.hpp>
 
 #include "serialization/xml/XmlCoding.h"
+#include "serialization/xml/XmlRecord.h"
 #include "serialization/xml/XmlRecordDefinition.h"
 #include "serialization/xml/BtDomErrorHandler.h"
 
-// Forward declaration
+// Forward declarations
 namespace XERCES_CPP_NAMESPACE {
   class DOMConfiguration;
+}
+namespace XALAN_CPP_NAMESPACE {
+  class DOMSupport;
+  class XalanNode;
 }
 
 class XercesXml {
   std::unique_ptr<xercesc::DOMLSParser> m_parser;
 public:
-  //DOMDocumentPtr is a unique pointer to a Xerces DOMDocument. It uses a custom deleter
-  // to ensure the DOMDocument is released correctly.
+
+  /**
+   * \brief Type definition for a unique pointer to a Xerces DOMDocument.
+   *
+   * DOMDocumentPtr is a unique pointer to a Xerces DOMDocument. It uses a custom deleter
+   * to ensure the DOMDocument is released correctly.
+   */
   using DOMDocumentPtr = std::unique_ptr<xercesc::DOMDocument, void(*)(xercesc::DOMDocument *)>;
 
   /**
@@ -86,7 +96,7 @@ public:
    */
   bool loadValidated(xercesc::DOMDocument * domDocument,
                      XmlCoding const & xmlCoding,
-                     XmlRecordDefinition const & recordDefinition,
+                     XmlRecordDefinition const & rootRecordDefinition,
                      QTextStream & userMessage);
 
 private:
@@ -102,6 +112,34 @@ private:
    *                       for file permissions or file not found etc.
    */
   void loadSchema(QString const & schemaResource);
+
+  /**
+   * \brief From the supplied record (ie node) in an XML document, load into memory the data it contains, including
+   *        any other records nested inside it.
+   *
+   * \param domSupport
+   * \param rootNodeOfRecord
+   * \param userMessage Where to append any error messages that we want the user to see on the screen
+   *
+   * \return \b true if load succeeded, \b false if there was an error
+   */
+  static bool loadXmlRecordInDb(XmlRecord & xmlRecord,
+                                xalanc::DOMSupport & domSupport,
+                                xalanc::XalanNode * rootNodeOfRecord,
+                                XmlRecordDefinition const & rootRecordDefinition,
+                                QTextStream & userMessage);
+
+  /**
+   * \brief Load in child records.  It is for derived classes to determine whether and when they have child records to
+   *        process (eg Hop records inside a Recipe).  But the algorithm for processing is generic, so we implement it
+   *        in this base class.
+   */
+  [[nodiscard]] static bool loadChildRecordsInDb(XmlRecord & xmlRecord,
+                                                 xalanc::DOMSupport & domSupport,
+                                                 XmlRecordDefinition::FieldDefinition const & parentFieldDefinition,
+                                                 XmlRecordDefinition const & childRecordDefinition,
+                                                 std::vector<xalanc::XalanNode *> & nodesForCurrentXPath,
+                                                 QTextStream & userMessage);
 
   /**
    * \brief Extract the settings of the supplied DOMConfiguration into a string that we can log for debugging purposes.
