@@ -795,6 +795,7 @@ commonSourceFiles = files([
    'src/serialization/xml/XmlRecord.cpp',
    'src/serialization/xml/XmlRecordDefinition.cpp',
    'src/serialization/xml/impl/XercesXml.cpp',
+   'src/serialization/xml/impl/LibXml.cpp',
    'src/trees/NamedEntityTreeModel.cpp',
    'src/trees/NamedEntityTreeSortFilterProxyModel.cpp',
    'src/trees/NamedEntityTreeView.cpp',

@@ -284,10 +284,10 @@ void XercesXml::loadSchema(QString const & schemaResource) {
   config->setParameter(xercesc::XMLUni::fgXercesUserAdoptsDOMDocument, true);
 }
 
-XercesXml::DOMDocumentPtr XercesXml::parseDocument(QByteArray const & documentData,
-                                                   QString const & fileName,
-                                                   BtDomErrorHandler & domErrorHandler,
-                                                   QTextStream & userMessage) {
+XercesXml::DOMDocumentPtr XercesXml::parseValidateDocument(QByteArray const & documentData,
+                                                           QString const & fileName,
+                                                           BtDomErrorHandler & domErrorHandler,
+                                                           QTextStream & userMessage) {
   Q_ASSERT_X(this->m_parser, "XercesXml::validateLoadAndStoreInDb", "Parser not initialised");
 
   // See https://www.codesynthesis.com/pipermail/xsd-users/2010-April/002805.html for list of all exceptions Xerces

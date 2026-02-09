@@ -13,8 +13,8 @@
  * You should have received a copy of the GNU General Public License along with this program.  If not, see
  * <http://www.gnu.org/licenses/>.
  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌*/
-#ifndef SERIALIZATION_XML_XERCESXML_H
-#define SERIALIZATION_XML_XERCESXML_H
+#ifndef SERIALIZATION_XML_IMPL_XERCESXML_H
+#define SERIALIZATION_XML_IMPL_XERCESXML_H
 #pragma once
 
 #include <memory>
@@ -72,10 +72,10 @@ public:
    * \return A valid pointer to the document if file validated OK (including if there were "errors" that we can safely ignore),
    *         or nullptr if there was a problem that means it's not worth trying to read in the data from the file.
    */
-  DOMDocumentPtr parseDocument(QByteArray const & documentData,
-                               QString const & fileName,
-                               BtDomErrorHandler & domErrorHandler,
-                               QTextStream & userMessage);
+  DOMDocumentPtr parseValidateDocument(QByteArray const & documentData,
+                                       QString const & fileName,
+                                       BtDomErrorHandler & domErrorHandler,
+                                       QTextStream & userMessage);
 
   /**
    * \brief Read data in from a validated & loaded XML file

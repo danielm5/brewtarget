@@ -117,7 +117,7 @@ public:
                                  QTextStream & userMessage) {
       // Parse and valildate with Xerces and Xalan implementation
       XercesXml xercesXml{m_schemaResource};
-      auto documentPtr = xercesXml.parseDocument(documentData, fileName, domErrorHandler, userMessage);
+      auto documentPtr = xercesXml.parseValidateDocument(documentData, fileName, domErrorHandler, userMessage);
 
       // If document is null, either there was a fatal error during parsing/validation, or there were validation errors
       // that we could not ignore.  In either case, we should not try to read in the data.

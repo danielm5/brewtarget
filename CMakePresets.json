@@ -1,0 +1,139 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 22,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "debug",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build-debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "DO_RELEASE_BUILD": "OFF",
+        "NO_MESSING_WITH_FLAGS": "ON"
+      }
+    },
+    {
+      "name": "release",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build-release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release",
+        "DO_RELEASE_BUILD": "ON"
+      }
+    },
+    {
+      "name": "multi-config",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build-multiconfig"
+    },
+    {
+      "name": "win64",
+      "hidden": true,
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Windows"
+      }
+    },
+    {
+      "name": "msys64-gcc",
+      "hidden": true,
+      "inherits": ["win64"],
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "C:/msys64/mingw64/bin/gcc.exe",
+        "CMAKE_CXX_COMPILER": "C:/msys64/mingw64/bin/g++.exe",
+        "CMAKE_C_COMPILER_LAUNCHER": "ccache",
+        "CMAKE_CXX_COMPILER_LAUNCHER": "ccache"
+      }
+    },
+    {
+      "name": "ninja-multiconfig",
+      "hidden": true,
+      "generator": "Ninja Multi-Config"
+    },
+    {
+      "name": "ninja",
+      "hidden": true,
+      "generator": "Ninja"
+    },
+    {
+      "name": "make",
+      "hidden": true,
+      "generator": "MinGW Makefiles",
+      "cacheVariables": {
+        "CMAKE_MAKE_PROGRAM": "C:/msys64/mingw64/bin/mingw32-make.exe"
+      }
+    },
+    {
+      "name": "msys64-gcc-ninja-multiconfig",
+      "inherits": ["msys64-gcc","ninja-multiconfig", "multi-config"]
+    },
+    {
+      "name": "msys64-gcc-ninja-release",
+      "inherits": ["msys64-gcc","ninja","release"]
+    },
+    {
+      "name": "msys64-gcc-ninja-debug",
+      "inherits": ["msys64-gcc","ninja","debug"]
+    },
+    {
+      "name": "msys64-gcc-make-release",
+      "inherits": ["msys64-gcc","make","release"]
+    },
+    {
+      "name": "msys64-gcc-make-debug",
+      "inherits": ["msys64-gcc","make","debug"]
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "hidden": true,
+      "configuration": "Debug"
+    },
+    {
+      "name": "release",
+      "hidden": true,
+      "configuration": "Release"
+    },
+    {
+      "name": "jobs",
+      "hidden": true,
+      "jobs": 8
+    },
+    {
+      "name": "Debug",
+      "configurePreset": "msys64-gcc-ninja-multiconfig",
+      "inherits": ["debug", "jobs"]
+    },
+    {
+      "name": "Release",
+      "configurePreset": "msys64-gcc-ninja-multiconfig",
+      "inherits": ["release", "jobs"]
+    },
+    {
+      "name": "msys64-gcc-ninja-debug",
+      "configurePreset": "msys64-gcc-ninja-debug",
+      "inherits": ["debug", "jobs"]
+    },
+    {
+      "name": "msys64-gcc-ninja-release",
+      "configurePreset": "msys64-gcc-ninja-release",
+      "inherits": ["release", "jobs"]
+    },
+    {
+      "name": "msys64-gcc-make-debug",
+      "configurePreset": "msys64-gcc-make-debug",
+      "inherits": ["debug", "jobs"]
+    },
+    {
+      "name": "msys64-gcc-make-release",
+      "configurePreset": "msys64-gcc-make-release",
+      "inherits": ["release", "jobs"]
+    }
+  ]
+}
