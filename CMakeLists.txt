@@ -131,7 +131,7 @@ set(CONFIG_ORGANIZATION_DOMAIN "brewtarget.beer")
 #=======================================================================================================================
 #======================================================= Options =======================================================
 #=======================================================================================================================
-option(DO_RELEASE_BUILD "If on, will do a release build. Otherwise, debug build." OFF)
+#option(DO_RELEASE_BUILD "If on, will do a release build. Otherwise, debug build." OFF)
 option(NO_MESSING_WITH_FLAGS "On means do not add any build flags whatsoever. May override other options." OFF)
 
 #=======================================================================================================================
@@ -293,7 +293,7 @@ if(NOT ${NO_MESSING_WITH_FLAGS})
       if(NOT WIN32)
          set(CMAKE_CXX_FLAGS_DEBUG "-Wall -g3 -no-pie -fno-pie -rdynamic")
       else()
-         set(CMAKE_CXX_FLAGS_DEBUG "-Wall -g3 -no-pie -fno-pie")
+         set(CMAKE_CXX_FLAGS_DEBUG "-Wall -g3 -no-pie -fno-pie -Wa,-mbig-obj")
       endif()
    endif()
 
@@ -409,13 +409,13 @@ ENDMACRO(ADD_PCH_RULE _src_list _header_filename)
 #
 # .:TBD:. Investigate whether setting CMAKE_BUILD_TYPE to "RelWithDebInfo" does what we want.
 #
-if(${DO_RELEASE_BUILD})
-   set(CMAKE_BUILD_TYPE "Release")
-else()
-   set(CMAKE_BUILD_TYPE "Debug")
-   set(CMAKE_ENABLE_EXPORTS true)
-endif()
-message(STATUS "Doing ${CMAKE_BUILD_TYPE} build (DO_RELEASE_BUILD = ${DO_RELEASE_BUILD})")
+# if(${DO_RELEASE_BUILD})
+#    set(CMAKE_BUILD_TYPE "Release")
+# else()
+#    set(CMAKE_BUILD_TYPE "Debug")
+#    set(CMAKE_ENABLE_EXPORTS true)
+# endif()
+# message(STATUS "Doing ${CMAKE_BUILD_TYPE} build (DO_RELEASE_BUILD = ${DO_RELEASE_BUILD})")
 
 #=======================================================================================================================
 #========================================= Find various libraries we depend on =========================================
